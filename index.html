@@ -581,11 +581,20 @@
         pointer-events: none;
       }
 
+      .card.is-open .card-inside-right {
+        transition: opacity 0.2s ease;
+      }
+
       .card.is-open.show-pass .card-cover {
         transform: translateZ(4px) translateX(100%) rotateY(-180deg);
         opacity: 1;
         pointer-events: auto;
         z-index: 5;
+        transition: opacity 0.22s ease;
+      }
+
+      .card.is-open.show-pass .cover-front {
+        display: none;
       }
 
       .card.is-open.show-pass .card-inside-right {
