@@ -495,6 +495,65 @@
       line-height: 1.1;
     }
 
+    /* Mobile-only personal CTA to flip to Emma's Ski Game */
+    .mobile-game-cta {
+      display: none;
+    }
+
+    @media (max-width: 879px) {
+      .card-inside-right {
+        padding: 13px 15px;
+      }
+
+      .message-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .message-body {
+        font-size: 0.74rem;
+        line-height: 1.35;
+        gap: 5px;
+        margin: 4px 0;
+      }
+
+      .message-signoff {
+        padding-top: 5px;
+      }
+
+      .message-signoff .names {
+        font-size: 1.18rem;
+      }
+
+      .mobile-game-cta {
+        position: relative;
+        z-index: 1;
+        margin-top: 5px;
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+        color: #451a03;
+        border: 1.5px solid #d97706;
+        border-bottom: 3.5px solid #b45309;
+        border-radius: 10px;
+        padding: 7px 8px;
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 5px 14px rgba(217, 119, 6, 0.25);
+        transition: transform 0.12s ease;
+      }
+
+      .mobile-game-cta:active {
+        transform: translateY(2px);
+        border-bottom-width: 1.5px;
+      }
+    }
+
     /* Hinged Front Cover & Inside Left */
     .card-cover {
       position: absolute;
@@ -871,7 +930,7 @@
         ✉️ Family Note
       </button>
       <button class="tab-btn" id="tab-pass" type="button" role="tab" aria-selected="false">
-        🎿 Chalet Action &amp; Fun
+        ⛷️ Emma’s Ski Game
       </button>
     </div>
 
@@ -955,6 +1014,10 @@
             <div class="love">Have an unforgettable adventure! Lots of love,</div>
             <div class="names">Uncle Matt, Auntie Anna, Abbey &amp; Emily ❤️</div>
           </div>
+
+          <button class="mobile-game-cta" id="mobile-game-cta" type="button">
+            ⛷️ P.S. Dodge Dad’s Gravy in Emma’s Ski Game! →
+          </button>
         </div>
       </div>
     </div>
@@ -975,6 +1038,7 @@
     const breakSealBtn = document.getElementById('break-seal-btn');
     const tabLetter = document.getElementById('tab-letter');
     const tabPass = document.getElementById('tab-pass');
+    const mobileGameCta = document.getElementById('mobile-game-cta');
     const snowToggleBtn = document.getElementById('snow-toggle-btn');
     const soundToggleBtn = document.getElementById('sound-toggle-btn');
     const easterOutput = document.getElementById('easter-output');
@@ -1125,13 +1189,16 @@
       tabPass.setAttribute('aria-selected', 'false');
     });
 
-    tabPass.addEventListener('click', () => {
+    function openGameTab() {
       card.classList.add('show-pass');
       tabPass.classList.add('is-active');
       tabPass.setAttribute('aria-selected', 'true');
       tabLetter.classList.remove('is-active');
       tabLetter.setAttribute('aria-selected', 'false');
-    });
+    }
+
+    tabPass.addEventListener('click', openGameTab);
+    mobileGameCta.addEventListener('click', openGameTab);
 
     // Sound & Snow toggles
     soundToggleBtn.addEventListener('click', () => {
