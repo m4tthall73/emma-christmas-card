@@ -893,7 +893,6 @@
             <div class="game-header">
               <span class="game-title">⛷️ Chalet Dash</span>
               <div class="game-hud">
-                <span class="hud-pill" id="hud-save">😇 1</span>
                 <span class="hud-pill" id="hud-score">Score: 0</span>
                 <span class="hud-pill" id="hud-best">Best: 0</span>
               </div>
@@ -911,12 +910,12 @@
             </div>
 
             <div class="game-banter" id="easter-output" aria-live="polite">
-              Tip: Catch 😇 halos to make Gabriel do the washing up!
+              Tip: Jump to catch 😇 Angel Gabriel for a sky airlift!
             </div>
 
             <div class="game-legend" aria-label="Game legend">
-              <span><strong>Avoid:</strong> 🧳 Suitcase · 🌲 Pine · 🍲 Hot Gravy</span>
-              <span><strong>Grab:</strong> 🧀 Fondue · 🌶️ Nando's · 😇 Halo · 🧪 Cryo-Flask</span>
+              <span><strong>Avoid:</strong> 🧳 Suitcase / 🌲 Pine (Crash) · 🍲 Gravy (Spin &amp; Slow)</span>
+              <span><strong>Grab:</strong> 🧀 +10 · 🌶️ +15 · 🧪 Cryo-Shield · 😇 Airlift!</span>
             </div>
           </div>
         </div>
@@ -988,7 +987,6 @@
     const overlayDesc = document.getElementById('overlay-desc');
     const hudScore = document.getElementById('hud-score');
     const hudBest = document.getElementById('hud-best');
-    const hudSave = document.getElementById('hud-save');
 
     let soundEnabled = true;
     let snowPaused = false;
@@ -1157,10 +1155,11 @@
     let spawnTimer = 0;
     let smokeOffset = 0;
     let slopeOffset = 0;
-    let angelSaves = 1;
     let cryoTimer = 0;
+    let carryTimer = 0;
+    let spinTimer = 0;
+    let gravySlowTimer = 0;
     let invulnTimer = 0;
-    let angelAnim = { active: false, timer: 0 };
 
     const emma = { x: 64, y: 0, vy: 0, onGround: true };
     const gameItems = [];
@@ -1210,18 +1209,18 @@
       gameScore = 0;
       gameSpeed = 2.9;
       spawnTimer = 35;
-      angelSaves = 1;
       cryoTimer = 0;
+      carryTimer = 0;
+      spinTimer = 0;
+      gravySlowTimer = 0;
       invulnTimer = 0;
-      angelAnim.active = false;
       gameItems.length = 0;
       emma.vy = 0;
       emma.onGround = true;
       emma.y = groundYAt(emma.x);
-      hudSave.textContent = '😇 1';
       hudScore.textContent = 'Score: 0';
       gameOverlay.classList.add('is-hidden');
-      easterOutput.textContent = '⛷️ Jump over suitcases, pines & hot gravy! Grab 🧪 Cryo-Flasks to freeze gravy!';
+      easterOutput.textContent = '⛷️ Jump to catch 😇 Gabriel for a sky airlift, or 🧪 to freeze Dad’s gravy!';
       playSkiWhoosh();
       gameStage.focus();
     }
@@ -1414,12 +1413,12 @@
       gCtx.globalAlpha = alpha;
       gCtx.translate(x, y);
       // Soft heavenly spotlight beam behind Gabriel
-      const beam = gCtx.createRadialGradient(0, 0, 4, 0, 10, 56);
-      beam.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+      const beam = gCtx.createRadialGradient(0, 0, 4, 0, 14, 58);
+      beam.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
       beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
       gCtx.fillStyle = beam;
       gCtx.beginPath();
-      gCtx.arc(0, 6, 56, 0, Math.PI * 2);
+      gCtx.arc(0, 10, 58, 0, Math.PI * 2);
       gCtx.fill();
       // Golden wings
       gCtx.fillStyle = '#fef08a';
@@ -1448,18 +1447,24 @@
       // Cheeky speech bubble
       gCtx.fillStyle = 'rgba(255,255,255,0.96)';
       gCtx.beginPath();
-      gCtx.roundRect(16, -38, 148, 24, 8);
+      gCtx.roundRect(16, -34, 138, 22, 8);
       gCtx.fill();
       gCtx.fillStyle = '#7c2d12';
-      gCtx.font = 'bold 10.5px Outfit, sans-serif';
+      gCtx.font = 'bold 10px Outfit, sans-serif';
       gCtx.textAlign = 'left';
-      gCtx.fillText("I've got you! (Chore done?)", 23, -22);
+      gCtx.fillText('Airlift! (Chore done?)', 23, -19);
       gCtx.restore();
     }
 
     function drawSkier(x, y) {
       gCtx.save();
       gCtx.translate(x, y);
+      if (spinTimer > 0) {
+        // Spin Emma around when she slips in Hot Gravy!
+        gCtx.translate(0, -16);
+        gCtx.rotate((45 - spinTimer) * 0.28);
+        gCtx.translate(0, 16);
+      }
       if (cryoTimer > 0) {
         // Icy Cryo-Flask Shield!
         gCtx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
@@ -1522,7 +1527,18 @@
 
         const floorY = groundYAt(emma.x);
         if (gameRunning) {
-          if (!emma.onGround) {
+          if (carryTimer > 0) {
+            // Carried high in the air by Angel Gabriel, safe above all obstacles!
+            carryTimer--;
+            const p = 1 - carryTimer / 210;
+            const targetSkyY = floorY - 76 + Math.sin(p * 12) * 5;
+            emma.y += (targetSkyY - emma.y) * 0.14;
+            emma.vy = 0;
+            emma.onGround = false;
+            if (carryTimer === 0) {
+              invulnTimer = 45;
+            }
+          } else if (!emma.onGround) {
             emma.vy += 0.42;
             emma.y += emma.vy;
             if (emma.y >= floorY) {
@@ -1534,19 +1550,18 @@
             emma.y = floorY;
           }
 
-          if (!angelAnim.active) {
-            spawnTimer--;
-            if (spawnTimer <= 0) {
-              spawnGameItem();
-              spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
-            }
+          spawnTimer--;
+          if (spawnTimer <= 0) {
+            spawnGameItem();
+            spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
           }
 
           const baseSpeed = Math.min(5.2, 2.9 + gameScore * 0.008);
-          // Dramatic slow-motion while Angel Gabriel descends from the heavens!
-          gameSpeed = angelAnim.active ? baseSpeed * 0.18 : baseSpeed;
-          if (cryoTimer > 0 && !angelAnim.active) cryoTimer--;
-          if (invulnTimer > 0 && !angelAnim.active) invulnTimer--;
+          gameSpeed = gravySlowTimer > 0 ? baseSpeed * 0.55 : baseSpeed;
+          if (cryoTimer > 0) cryoTimer--;
+          if (spinTimer > 0) spinTimer--;
+          if (gravySlowTimer > 0) gravySlowTimer--;
+          if (invulnTimer > 0) invulnTimer--;
 
           for (let i = gameItems.length - 1; i >= 0; i--) {
             const it = gameItems[i];
@@ -1561,10 +1576,14 @@
                 : it.y + (groundYAt(it.x) - groundYAt(it.x + gameSpeed));
 
               if (it.type === 'chem') {
-                // Green glow behind Chemistry flask
                 gCtx.fillStyle = 'rgba(74, 222, 128, 0.32)';
                 gCtx.beginPath();
                 gCtx.arc(it.x, it.y, 17, 0, Math.PI * 2);
+                gCtx.fill();
+              } else if (it.kind === 'gabriel') {
+                gCtx.fillStyle = 'rgba(250, 204, 21, 0.36)';
+                gCtx.beginPath();
+                gCtx.arc(it.x, it.y, 18, 0, Math.PI * 2);
                 gCtx.fill();
               }
               gCtx.font = '22px sans-serif';
@@ -1584,8 +1603,10 @@
                   hudBest.textContent = `Best: ${gameBest}`;
                 }
                 if (it.kind === 'gabriel') {
-                  playMagicChord([659.25, 783.99, 987.77, 1318.51], 0.045);
-                  easterOutput.textContent = gabrielLines[gLine++ % gabrielLines.length];
+                  // Caught Angel Gabriel! Sweep down, pick Emma up & carry her safely in the air!
+                  carryTimer = 210;
+                  playMagicChord([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.06);
+                  easterOutput.textContent = '😇 Angel Gabriel Airlift! Flying safely above all obstacles for 3.5s!';
                 } else if (it.kind === 'nandos') {
                   playMagicChord([440, 554.37, 659.25], 0.045);
                   easterOutput.textContent = nandosLines[gLine++ % nandosLines.length];
@@ -1607,7 +1628,6 @@
                 gameItems.splice(i, 1);
                 continue;
               } else if (it.type === 'chem') {
-                // Chemistry Cryo-Freeze Power-Up!
                 cryoTimer = 300;
                 gameScore += 20;
                 hudScore.textContent = `Score: ${gameScore}`;
@@ -1632,7 +1652,6 @@
                 gameItems.splice(i, 1);
                 continue;
               } else if (cryoTimer > 0) {
-                // Cryo-shield smashes obstacles & glides over frozen gravy!
                 gameScore += 15;
                 hudScore.textContent = `Score: ${gameScore}`;
                 if (gameScore > gameBest) {
@@ -1645,46 +1664,36 @@
                   : '❄️ +15 pts! Cryo-shield smashed through!';
                 gameItems.splice(i, 1);
                 continue;
-              } else if (invulnTimer <= 0) {
-                if (angelSaves > 0) {
-                  // Angel Gabriel swoops slowly from the heavens in slow-motion!
-                  angelSaves = 0;
-                  invulnTimer = 85;
-                  angelAnim = { active: true, timer: 195 };
-                  hudSave.textContent = '😇 0';
-                  playMagicChord([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.075);
-                  easterOutput.textContent = '😇 Angel Gabriel swooped from the heavens! "I’ve got you — does this count as my chalet chore?"';
-                  // Clear nearby obstacles so she lands safely
-                  for (let k = gameItems.length - 1; k >= 0; k--) {
-                    if (Math.abs(gameItems[k].x - emma.x) < 120) {
-                      gameItems.splice(k, 1);
-                    }
-                  }
-                  for (let p = 0; p < 22; p++) {
-                    gameParticles.push({
-                      x: emma.x,
-                      y: emma.y - 25,
-                      vx: (Math.random() - 0.5) * 6,
-                      vy: (Math.random() - 0.5) * 6,
-                      color: '#fef08a',
-                      alpha: 1,
-                      size: 3.5
-                    });
-                  }
-                  break;
-                } else {
-                  // Final Wipeout
-                  gameRunning = false;
-                  playMagicChord([330, 293.66, 246.94], 0.08);
-                  overlayTitle.textContent = gameScore >= 100 ? '🏆 Chalet Legend!' : '💥 Wipeout on the Piste!';
-                  overlayDesc.textContent = it.type === 'gravy'
-                    ? `Score: ${gameScore}! Caught in Dad’s Boxing Day Gravy — should’ve left it in Kent!`
-                    : gameScore >= 100
-                      ? `Score: ${gameScore}! Dad says congrats — and Gabriel is doing ALL the washing up!`
-                      : `Score: ${gameScore}! Watch out for those overpacked easyJet suitcases!`;
-                  playGameBtn.textContent = '🔄 Ski Again';
-                  gameOverlay.classList.remove('is-hidden');
+              } else if (it.type === 'gravy' && carryTimer <= 0 && invulnTimer <= 0) {
+                // Hot Gravy makes Emma spin around and slow down — NOT lose!
+                spinTimer = 45;
+                gravySlowTimer = 110;
+                invulnTimer = 45;
+                playBubblePop();
+                easterOutput.textContent = '🍲 Gravy Spin! Slipped in Dad’s Boxing Day Gravy — spinning & slowed down!';
+                for (let p = 0; p < 14; p++) {
+                  gameParticles.push({
+                    x: emma.x,
+                    y: emma.y - 6,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: -Math.random() * 3.5,
+                    color: '#92400e',
+                    alpha: 1,
+                    size: 3.5
+                  });
                 }
+                gameItems.splice(i, 1);
+                continue;
+              } else if (it.type === 'obstacle' && carryTimer <= 0 && invulnTimer <= 0) {
+                // Crash on Suitcase or Pine
+                gameRunning = false;
+                playMagicChord([330, 293.66, 246.94], 0.08);
+                overlayTitle.textContent = gameScore >= 100 ? '🏆 Chalet Legend!' : '💥 Wipeout on the Piste!';
+                overlayDesc.textContent = gameScore >= 100
+                  ? `Score: ${gameScore}! Dad says congrats — and Gabriel is doing ALL the washing up!`
+                  : `Score: ${gameScore}! Watch out for those overpacked easyJet suitcases!`;
+                playGameBtn.textContent = '🔄 Ski Again';
+                gameOverlay.classList.remove('is-hidden');
               }
             }
 
@@ -1693,31 +1702,14 @@
             }
           }
         } else {
-          // Idle: Emma glides smoothly ON the snow!
           emma.y = floorY;
         }
 
         drawSkier(emma.x, emma.y);
 
-        if (angelAnim.active) {
-          angelAnim.timer--;
-          const p = 1 - angelAnim.timer / 195;
-          // Smooth ease-out descent (0..0.35), gentle hover (0.35..0.8), smooth fade-out (0.8..1.0)
-          const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-          const hoverY = emma.y - 68;
-          let ay = hoverY;
-          let alpha = 1;
-          if (p < 0.35) {
-            ay = -28 + easeOut(p / 0.35) * (hoverY + 28);
-          } else if (p < 0.8) {
-            ay = hoverY + Math.sin((p - 0.35) * 14) * 4;
-          } else {
-            const up = (p - 0.8) / 0.2;
-            ay = hoverY - up * 55;
-            alpha = Math.max(0, 1 - up);
-          }
-          drawAngelGabriel(emma.x + 14, ay, alpha);
-          if (angelAnim.timer <= 0) angelAnim.active = false;
+        if (carryTimer > 0) {
+          const alpha = carryTimer < 25 ? carryTimer / 25 : 1;
+          drawAngelGabriel(emma.x + 4, emma.y - 44, alpha);
         }
 
         // Mini-game pixie particles
