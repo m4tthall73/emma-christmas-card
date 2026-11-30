@@ -708,16 +708,35 @@
       background: #ffffff;
       border: 1.5px dashed rgba(185, 28, 28, 0.4);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      line-height: 1.35;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      line-height: 1.32;
       color: #1f2937;
-      min-height: 46px;
+      min-height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-weight: 500;
+    }
+
+    .game-legend {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 8px;
+      font-size: 0.66rem;
+      line-height: 1.25;
+      color: #4b5563;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+
+    .game-legend strong {
+      color: #7c2d12;
     }
 
     /* Bottom Controls */
@@ -893,6 +912,11 @@
 
             <div class="game-banter" id="easter-output" aria-live="polite">
               Tip: Catch 😇 halos to make Gabriel do the washing up!
+            </div>
+
+            <div class="game-legend" aria-label="Game legend">
+              <span><strong>Avoid:</strong> 🧳 Suitcase · 🌲 Pine · 🍲 Hot Gravy</span>
+              <span><strong>Grab:</strong> 🧀 Fondue · 🌶️ Nando's · 😇 Halo · 🧪 Cryo-Flask</span>
             </div>
           </div>
         </div>
@@ -1385,42 +1409,51 @@
       gCtx.restore();
     }
 
-    function drawAngelGabriel(x, y) {
+    function drawAngelGabriel(x, y, alpha = 1) {
       gCtx.save();
+      gCtx.globalAlpha = alpha;
       gCtx.translate(x, y);
+      // Soft heavenly spotlight beam behind Gabriel
+      const beam = gCtx.createRadialGradient(0, 0, 4, 0, 10, 56);
+      beam.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+      beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      gCtx.fillStyle = beam;
+      gCtx.beginPath();
+      gCtx.arc(0, 6, 56, 0, Math.PI * 2);
+      gCtx.fill();
       // Golden wings
       gCtx.fillStyle = '#fef08a';
       gCtx.beginPath();
-      gCtx.ellipse(-16, -4, 14, 6, -0.35, 0, Math.PI * 2);
-      gCtx.ellipse(16, -4, 14, 6, 0.35, 0, Math.PI * 2);
+      gCtx.ellipse(-18, -4, 16, 7, -0.35, 0, Math.PI * 2);
+      gCtx.ellipse(18, -4, 16, 7, 0.35, 0, Math.PI * 2);
       gCtx.fill();
       // White robe & head
       gCtx.fillStyle = '#ffffff';
       gCtx.beginPath();
-      gCtx.moveTo(-7, 14);
+      gCtx.moveTo(-8, 16);
       gCtx.lineTo(0, -6);
-      gCtx.lineTo(7, 14);
+      gCtx.lineTo(8, 16);
       gCtx.closePath();
       gCtx.fill();
       gCtx.fillStyle = '#fed7aa';
       gCtx.beginPath();
-      gCtx.arc(0, -10, 5.5, 0, Math.PI * 2);
+      gCtx.arc(0, -11, 6, 0, Math.PI * 2);
       gCtx.fill();
       // Glowing Halo
       gCtx.strokeStyle = '#facc15';
       gCtx.lineWidth = 2.5;
       gCtx.beginPath();
-      gCtx.ellipse(0, -18, 8, 2.5, 0, 0, Math.PI * 2);
+      gCtx.ellipse(0, -20, 9, 3, 0, 0, Math.PI * 2);
       gCtx.stroke();
       // Cheeky speech bubble
-      gCtx.fillStyle = 'rgba(255,255,255,0.95)';
+      gCtx.fillStyle = 'rgba(255,255,255,0.96)';
       gCtx.beginPath();
-      gCtx.roundRect(14, -34, 134, 22, 8);
+      gCtx.roundRect(16, -38, 148, 24, 8);
       gCtx.fill();
       gCtx.fillStyle = '#7c2d12';
-      gCtx.font = 'bold 10px Outfit, sans-serif';
+      gCtx.font = 'bold 10.5px Outfit, sans-serif';
       gCtx.textAlign = 'left';
-      gCtx.fillText("I've got you! (Chore done?)", 20, -20);
+      gCtx.fillText("I've got you! (Chore done?)", 23, -22);
       gCtx.restore();
     }
 
@@ -1501,15 +1534,19 @@
             emma.y = floorY;
           }
 
-          spawnTimer--;
-          if (spawnTimer <= 0) {
-            spawnGameItem();
-            spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
+          if (!angelAnim.active) {
+            spawnTimer--;
+            if (spawnTimer <= 0) {
+              spawnGameItem();
+              spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
+            }
           }
 
-          gameSpeed = Math.min(5.2, 2.9 + gameScore * 0.008);
-          if (cryoTimer > 0) cryoTimer--;
-          if (invulnTimer > 0) invulnTimer--;
+          const baseSpeed = Math.min(5.2, 2.9 + gameScore * 0.008);
+          // Dramatic slow-motion while Angel Gabriel descends from the heavens!
+          gameSpeed = angelAnim.active ? baseSpeed * 0.18 : baseSpeed;
+          if (cryoTimer > 0 && !angelAnim.active) cryoTimer--;
+          if (invulnTimer > 0 && !angelAnim.active) invulnTimer--;
 
           for (let i = gameItems.length - 1; i >= 0; i--) {
             const it = gameItems[i];
@@ -1610,12 +1647,12 @@
                 continue;
               } else if (invulnTimer <= 0) {
                 if (angelSaves > 0) {
-                  // Angel Gabriel swoops from the heavens to save Emma!
+                  // Angel Gabriel swoops slowly from the heavens in slow-motion!
                   angelSaves = 0;
-                  invulnTimer = 95;
-                  angelAnim = { active: true, timer: 105 };
+                  invulnTimer = 85;
+                  angelAnim = { active: true, timer: 195 };
                   hudSave.textContent = '😇 0';
-                  playMagicChord([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.045);
+                  playMagicChord([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.075);
                   easterOutput.textContent = '😇 Angel Gabriel swooped from the heavens! "I’ve got you — does this count as my chalet chore?"';
                   // Clear nearby obstacles so she lands safely
                   for (let k = gameItems.length - 1; k >= 0; k--) {
@@ -1664,11 +1701,22 @@
 
         if (angelAnim.active) {
           angelAnim.timer--;
-          const progress = 1 - angelAnim.timer / 105;
-          const ay = progress < 0.25
-            ? -20 + (progress / 0.25) * (emma.y - 45)
-            : emma.y - 65 - Math.sin(progress * Math.PI) * 14;
-          drawAngelGabriel(emma.x + 12, ay);
+          const p = 1 - angelAnim.timer / 195;
+          // Smooth ease-out descent (0..0.35), gentle hover (0.35..0.8), smooth fade-out (0.8..1.0)
+          const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+          const hoverY = emma.y - 68;
+          let ay = hoverY;
+          let alpha = 1;
+          if (p < 0.35) {
+            ay = -28 + easeOut(p / 0.35) * (hoverY + 28);
+          } else if (p < 0.8) {
+            ay = hoverY + Math.sin((p - 0.35) * 14) * 4;
+          } else {
+            const up = (p - 0.8) / 0.2;
+            ay = hoverY - up * 55;
+            alpha = Math.max(0, 1 - up);
+          }
+          drawAngelGabriel(emma.x + 14, ay, alpha);
           if (angelAnim.timer <= 0) angelAnim.active = false;
         }
 
