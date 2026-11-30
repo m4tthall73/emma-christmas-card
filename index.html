@@ -578,193 +578,141 @@
       opacity: 1;
     }
 
-    /* Inside Left Page: Animated Alpine Diorama + Interactive Console */
+    /* Inside Left Page: Chalet Dash Mini-Game */
     .cover-back {
       transform: rotateY(180deg);
       background: linear-gradient(155deg, var(--paper-left) 0%, #ebe3d0 100%);
       color: var(--ink);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(13px, 3vw, 18px);
+      gap: 8px;
+      padding: clamp(12px, 2.8vw, 16px);
       border: 1px solid rgba(0, 0, 0, 0.08);
       box-shadow: inset -14px 0 24px rgba(0, 0, 0, 0.06);
-      overflow-y: auto;
+      overflow: hidden;
     }
 
-    /* Animated SVG Alpine Diorama */
-    .diorama-wrap {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid #fde68a;
-      background: linear-gradient(180deg, #0f294a 0%, #254e7a 60%, #e2e8f0 100%);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
-      cursor: pointer;
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .diorama-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .diorama-badge {
-      position: absolute;
-      top: 7px;
-      left: 8px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #fef08a;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    .alpine-stamp {
-      position: absolute;
-      bottom: 7px;
-      right: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid rgba(185, 28, 28, 0.7);
-      border-radius: 5px;
-      color: rgba(185, 28, 28, 0.9);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      transform: rotate(-4deg);
-      pointer-events: none;
-      transition: transform 0.25s ease, background-color 0.25s ease;
-    }
-
-    .alpine-stamp.is-stamped {
-      transform: rotate(-7deg) scale(1.06);
-      background: #fef2f2;
-    }
-
-    /* SVG Animations (opted in under reduced-motion no-preference) */
-    @media (prefers-reduced-motion: no-preference) {
-      .svg-skier {
-        animation: skiGlide 4.8s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .svg-smoke-1 {
-        animation: smokeRise 2.6s ease-out infinite;
-      }
-      .svg-smoke-2 {
-        animation: smokeRise 2.6s ease-out 1.3s infinite;
-      }
-      .svg-fondue-steam {
-        animation: steamWiggle 2.2s ease-in-out infinite;
-      }
-      .svg-halo {
-        animation: haloBob 2.4s ease-in-out infinite;
-      }
-      .svg-twinkle {
-        animation: twinkleStar 1.8s ease-in-out infinite;
-      }
-      .diorama-wrap.boost-ski .svg-skier {
-        animation-duration: 1.5s;
-      }
-    }
-
-    @keyframes skiGlide {
-      0% { transform: translate(-18px, -8px) rotate(-6deg); }
-      45% { transform: translate(55px, 16px) rotate(4deg); }
-      65% { transform: translate(86px, 4px) rotate(-14deg); }
-      100% { transform: translate(145px, 28px) rotate(6deg); }
-    }
-
-    @keyframes smokeRise {
-      0% { transform: translate(0, 0) scale(0.7); opacity: 0.85; }
-      100% { transform: translate(12px, -22px) scale(1.4); opacity: 0; }
-    }
-
-    @keyframes steamWiggle {
-      0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.75; }
-      50% { transform: translateY(-4px) scaleX(1.15); opacity: 1; }
-    }
-
-    @keyframes haloBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    @keyframes twinkleStar {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 1; }
-    }
-
-    /* Interactive Console (Unmistakably Tappable!) */
-    .extras-box {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .extras-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .game-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
       color: var(--accent-red);
-      text-align: center;
+      line-height: 1;
     }
 
-    .extras-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .mini-btn {
-      background: linear-gradient(180deg, #ffffff 0%, #fef9c3 100%);
-      color: var(--ink);
-      border: 1.5px solid #f59e0b;
-      border-bottom: 3.5px solid #d97706;
-      border-radius: 10px;
-      padding: 8px 8px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+    .game-hud {
       display: flex;
       align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .hud-pill {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .game-stage {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #f59e0b;
+      background: linear-gradient(180deg, #0b1d3a 0%, #244b7a 68%, #e2e8f0 100%);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #chalet-game {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 8px;
+      padding: 16px;
       text-align: center;
-      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.14);
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
+      background: rgba(7, 16, 34, 0.42);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      color: #ffffff;
+      transition: opacity 0.25s ease;
     }
 
-    .mini-btn:hover {
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+    .game-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .game-overlay h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      color: #fde047;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-overlay p {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      max-width: 250px;
+      color: #f1f5f9;
+    }
+
+    .play-btn {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #451a03;
+      border: none;
+      border-bottom: 3px solid #b45309;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .play-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 5px 12px rgba(217, 119, 6, 0.24);
     }
 
-    .mini-btn:active {
+    .play-btn:active {
       transform: translateY(2px);
-      border-bottom-width: 1.5px;
+      border-bottom-width: 1px;
     }
 
-    .easter-output {
+    .game-banter {
+      flex-shrink: 0;
       background: #ffffff;
       border: 1.5px dashed rgba(185, 28, 28, 0.4);
       border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.77rem;
-      line-height: 1.38;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      line-height: 1.35;
       color: #1f2937;
-      min-height: 56px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -921,110 +869,29 @@
             <div class="foil-sheen" aria-hidden="true"></div>
           </div>
 
-          <!-- INSIDE LEFT PAGE: ANIMATED ALPINE DIORAMA + INTERACTIVE BUTTONS -->
+          <!-- INSIDE LEFT PAGE: CHALET DASH MINI-GAME -->
           <div class="cover-face cover-back">
-            <div class="diorama-wrap" id="diorama-wrap" title="Tap for magical pixie dust!">
-              <span class="diorama-badge">Chalet Emma • Live Cam ✨</span>
-              <span class="alpine-stamp" id="alpine-stamp">Shipbourne → Alps</span>
-
-              <!-- Custom Animated SVG: Mountains, Chalet, Smoking Chimney, Fondue Server & Skiing Emma -->
-              <svg class="diorama-svg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated alpine scene with Emma skiing down a slope and serving fondue outside a cozy chalet">
-                <defs>
-                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0b1d3a" />
-                    <stop offset="100%" stop-color="#2b588c" />
-                  </linearGradient>
-                  <linearGradient id="snowSlope" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffffff" />
-                    <stop offset="100%" stop-color="#dbeafe" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Sky & Twinkling Stars -->
-                <rect width="360" height="175" fill="url(#skyGrad)" />
-                <circle class="svg-twinkle" cx="35" cy="24" r="1.6" fill="#fef08a" />
-                <circle class="svg-twinkle" cx="110" cy="18" r="1.3" fill="#ffffff" />
-                <circle class="svg-twinkle" cx="195" cy="28" r="1.8" fill="#fef08a" />
-                <circle class="svg-twinkle" cx="318" cy="22" r="1.5" fill="#ffffff" />
-
-                <!-- Distant Peaks -->
-                <polygon points="0,125 65,45 140,125" fill="#1e3a5f" />
-                <polygon points="65,45 48,66 65,61 80,68" fill="#e2e8f0" />
-                <polygon points="105,125 185,35 265,125" fill="#172e4d" />
-                <polygon points="185,35 164,62 183,55 204,64" fill="#f1f5f9" />
-                <polygon points="220,125 300,48 365,125" fill="#1e3a5f" />
-                <polygon points="300,48 282,68 300,63 317,70" fill="#e2e8f0" />
-
-                <!-- Snowy Slope -->
-                <path d="M0,115 Q130,98 245,132 T360,148 L360,175 L0,175 Z" fill="url(#snowSlope)" />
-
-                <!-- Cozy Wooden Chalet (Right) -->
-                <g transform="translate(228, 72)">
-                  <!-- Chimney & Rising Smoke -->
-                  <rect x="64" y="-8" width="11" height="22" fill="#78350f" />
-                  <circle class="svg-smoke-1" cx="70" cy="-12" r="5" fill="rgba(255,255,255,0.75)" />
-                  <circle class="svg-smoke-2" cx="72" cy="-15" r="4" fill="rgba(255,255,255,0.65)" />
-                  <!-- Chalet Body -->
-                  <rect x="10" y="20" width="80" height="50" rx="2" fill="#92400e" />
-                  <!-- Warm Glowing Window -->
-                  <rect x="20" y="32" width="22" height="20" rx="2" fill="#fde047" stroke="#451a03" stroke-width="2" />
-                  <line x1="31" y1="32" x2="31" y2="52" stroke="#451a03" stroke-width="1.5" />
-                  <line x1="20" y1="42" x2="42" y2="42" stroke="#451a03" stroke-width="1.5" />
-                  <!-- Door -->
-                  <rect x="55" y="34" width="20" height="36" rx="2" fill="#78350f" stroke="#451a03" stroke-width="2" />
-                  <!-- Snowy Roof -->
-                  <polygon points="2,24 50,-4 98,24" fill="#451a03" />
-                  <path d="M0,23 L50,-6 L100,23 L92,26 L50,2 L8,26 Z" fill="#ffffff" />
-                  <!-- Floating Angel Halo over Chalet -->
-                  <ellipse class="svg-halo" cx="50" cy="-14" rx="14" ry="4" fill="none" stroke="#facc15" stroke-width="2.5" />
-                </g>
-
-                <!-- Chalet Server Character Holding Steaming Fondue -->
-                <g transform="translate(205, 112)">
-                  <!-- Body & Apron -->
-                  <rect x="4" y="10" width="14" height="20" rx="4" fill="#b91c1c" />
-                  <rect x="6" y="14" width="10" height="14" rx="2" fill="#ffffff" />
-                  <!-- Head & Bobble Hat -->
-                  <circle cx="11" cy="5" r="6" fill="#fed7aa" />
-                  <path d="M5,4 Q11,-4 17,4 Z" fill="#166534" />
-                  <circle cx="11" cy="-2" r="2.2" fill="#fef08a" />
-                  <!-- Tray + Fondue Pot + Steam -->
-                  <line x1="-10" y1="16" x2="6" y2="16" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
-                  <rect x="-8" y="10" width="10" height="6" rx="2" fill="#eab308" />
-                  <path class="svg-fondue-steam" d="M-5,8 Q-7,3 -3,0 M-1,8 Q1,3 -1,-1" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
-                </g>
-
-                <!-- Animated Skier (Emma gliding & jumping!) -->
-                <g class="svg-skier" transform="translate(36, 98)">
-                  <!-- Skis -->
-                  <line x1="-14" y1="22" x2="18" y2="26" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
-                  <!-- Legs & Jacket -->
-                  <line x1="0" y1="12" x2="-4" y2="22" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
-                  <line x1="4" y1="12" x2="6" y2="23" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
-                  <rect x="-3" y="0" width="11" height="14" rx="4" fill="#ec4899" />
-                  <!-- Ski Pole -->
-                  <line x1="6" y1="6" x2="-12" y2="19" stroke="#94a3b8" stroke-width="1.5" />
-                  <!-- Head, Goggles & Pom-Pom -->
-                  <circle cx="3" cy="-5" r="5.5" fill="#fed7aa" />
-                  <rect x="1" y="-7" width="7" height="3.5" rx="1.5" fill="#38bdf8" />
-                  <path d="M-2,-7 Q3,-14 8,-7 Z" fill="#f59e0b" />
-                  <circle cx="3" cy="-13" r="2" fill="#ffffff" />
-                </g>
-              </svg>
+            <div class="game-header">
+              <span class="game-title">⛷️ Chalet Dash</span>
+              <div class="game-hud">
+                <span class="hud-pill" id="hud-score">Score: 0</span>
+                <span class="hud-pill" id="hud-best">Best: 0</span>
+              </div>
             </div>
 
-            <!-- Interactive Buttons (Obvious & Punchy!) -->
-            <div class="extras-box">
-              <div class="extras-label">👇 Go On, Press the Buttons!</div>
-              <div class="extras-grid">
-                <button class="mini-btn" id="btn-gabriel" type="button">😇 Summon Gabriel</button>
-                <button class="mini-btn" id="btn-nandos" type="button">🌶️ Nando's Meter</button>
-                <button class="mini-btn" id="btn-fondue" type="button">🧀 Fondue Panic</button>
-                <button class="mini-btn" id="btn-ski" type="button">✨ Pixie Ski Boost</button>
+            <div class="game-stage" id="game-stage" tabindex="0" role="application" aria-label="Chalet Dash ski mini-game. Tap or press Space to jump.">
+              <canvas id="chalet-game"></canvas>
+              <div class="game-overlay" id="game-overlay">
+                <h3 id="overlay-title">Emma’s Alpine Run!</h3>
+                <p id="overlay-desc">
+                  Tap anywhere (or press Space) to jump over suitcases &amp; pines while grabbing 🧀 fondue, 🌶️ Nando’s &amp; 😇 Gabriel halos!
+                </p>
+                <button class="play-btn" id="play-game-btn" type="button">▶ Hit the Slopes!</button>
               </div>
-              <div class="easter-output" id="easter-output" aria-live="polite">
-                Tap any button above (or tap the mountain scene!) for magic &amp; banter.
-              </div>
+            </div>
+
+            <div class="game-banter" id="easter-output" aria-live="polite">
+              Tip: Catch 😇 halos to make Gabriel do the washing up!
             </div>
           </div>
         </div>
@@ -1087,8 +954,15 @@
     const snowToggleBtn = document.getElementById('snow-toggle-btn');
     const soundToggleBtn = document.getElementById('sound-toggle-btn');
     const easterOutput = document.getElementById('easter-output');
-    const alpineStamp = document.getElementById('alpine-stamp');
-    const dioramaWrap = document.getElementById('diorama-wrap');
+    const gameStage = document.getElementById('game-stage');
+    const gameCanvas = document.getElementById('chalet-game');
+    const gCtx = gameCanvas.getContext('2d');
+    const gameOverlay = document.getElementById('game-overlay');
+    const playGameBtn = document.getElementById('play-game-btn');
+    const overlayTitle = document.getElementById('overlay-title');
+    const overlayDesc = document.getElementById('overlay-desc');
+    const hudScore = document.getElementById('hud-score');
+    const hudBest = document.getElementById('hud-best');
 
     let soundEnabled = true;
     let snowPaused = false;
@@ -1247,62 +1121,372 @@
       snowToggleBtn.textContent = snowPaused ? 'Play Snow' : 'Pause Snow';
     });
 
-    // Interactive Chalet Buttons (Punchy, Cheeky & Fun)
-    const gabrielJokes = [
-      '😇 Gabriel Alert: Wing span 6ft, washing-up enthusiasm 0%. Please point him straight at the sink!',
-      '😇 Excuse #42: "Sorry babe, my halo\'s fogging up—you scrub the fondue pot."',
-      '🌶️ From Nando\'s to 2,000m: officially promoted to Chief Ski-Boot Carrier.'
-    ];
-    let gIdx = 0;
-    document.getElementById('btn-gabriel').addEventListener('click', (e) => {
-      playMagicChord([659.25, 783.99, 987.77, 1318.51, 1567.98], 0.05);
-      const r = e.currentTarget.getBoundingClientRect();
-      triggerPixieBurst(r.left + r.width / 2, r.top, 28);
-      easterOutput.textContent = gabrielJokes[gIdx++ % gabrielJokes.length];
-    });
+    // Chalet Dash Mini-Game (Emma skis ON the snow!)
+    let gW = 360;
+    let gH = 300;
+    let gameRunning = false;
+    let gameScore = 0;
+    let gameBest = 0;
+    let gameSpeed = 2.8;
+    let spawnTimer = 0;
+    let smokeOffset = 0;
+    let slopeOffset = 0;
 
-    const nandosLevels = [
-      '🍋 Lemon & Herb: Confidently saying "Bonjour!" and hoping nobody asks a follow-up question.',
-      '🌶️ Medium: Carrying 14 baguettes up an icy chalet driveway without face-planting.',
-      '🔥 Hot: Where you & Gabriel started — Nando\'s Extra Hot would melt the nursery slope!',
-      '🔥🔥 Extra Hot: Trying to look graceful while clearing 12 bowls of melted Gruyère.'
-    ];
-    let nIdx = 0;
-    document.getElementById('btn-nandos').addEventListener('click', (e) => {
-      playMagicChord([440, 554.37, 659.25, 880], 0.05);
-      const r = e.currentTarget.getBoundingClientRect();
-      triggerPixieBurst(r.left + r.width / 2, r.top, 28);
-      easterOutput.textContent = nandosLevels[nIdx++ % nandosLevels.length];
-    });
+    const emma = { x: 64, y: 0, vy: 0, onGround: true };
+    const gameItems = [];
+    const gameParticles = [];
 
-    const fondueJokes = [
-      '🧀 Emergency Rule: If the fondue splits, shout "C\'EST ARTISANAL!" and ski out the back door.',
-      '🍷 Chalet Maths: 60% Gruyère + 40% White Wine = 0% chance guests notice unmade beds.',
-      '🥩 Boxing Day Bulletin: Dad sends his thanks for the extra gravy back in Kent!'
+    const gabrielLines = [
+      '😇 Gabriel Halo! Wing span 6ft, washing-up enthusiasm 0%. Straight to the sink!',
+      '😇 Gabriel Excuse #42: "My halo\'s fogging up—you scrub the fondue pot!"',
+      '😇 +25 pts! Gabriel has been promoted to Chief Ski-Boot Carrier.'
     ];
-    let fIdx = 0;
-    document.getElementById('btn-fondue').addEventListener('click', (e) => {
-      playBubblePop();
-      const r = e.currentTarget.getBoundingClientRect();
-      triggerPixieBurst(r.left + r.width / 2, r.top, 28);
-      easterOutput.textContent = fondueJokes[fIdx++ % fondueJokes.length];
-    });
+    const nandosLines = [
+      '🌶️ +15 pts! Nando\'s Extra Hot boost — melting the piste!',
+      '🌶️ +15 pts! Where Emma & Gabriel started — Nando\'s royalty!'
+    ];
+    const fondueLines = [
+      '🧀 +10 pts! 60% Gruyère + 40% Vin Blanc = 0% chance guests check the beds!',
+      '🧀 +10 pts! If the fondue splits, shout "C\'EST ARTISANAL!" and ski away!'
+    ];
+    let gLine = 0;
 
-    const stamps = ['CHALET BOSS ⛷️', '1ST XMAS ABROAD 🎄', 'BACK IN APRIL! 🇬🇧'];
-    let sIdx = 0;
-    function triggerSkiBoost(e) {
-      playSkiWhoosh();
-      playMagicChord([783.99, 987.77, 1174.66, 1567.98], 0.045);
-      dioramaWrap.classList.add('boost-ski');
-      setTimeout(() => dioramaWrap.classList.remove('boost-ski'), 2200);
-      alpineStamp.textContent = stamps[sIdx++ % stamps.length];
-      alpineStamp.classList.add('is-stamped');
-      const rect = (e?.currentTarget || dioramaWrap).getBoundingClientRect();
-      triggerPixieBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
-      easterOutput.textContent = '✨ Turbo Ski & Pixie Dust activated! Don\'t forget the Insta / secret YouTube clips!';
+    function groundYAt(x) {
+      // Gentle downhill slope: higher on left, lower on right
+      return gH * 0.72 + (x / gW) * 18;
     }
-    document.getElementById('btn-ski').addEventListener('click', triggerSkiBoost);
-    dioramaWrap.addEventListener('click', triggerSkiBoost);
+
+    function resizeGameCanvas() {
+      const rect = gameStage.getBoundingClientRect();
+      if (rect.width > 10 && rect.height > 10) {
+        gW = rect.width;
+        gH = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        gameCanvas.width = gW * dpr;
+        gameCanvas.height = gH * dpr;
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (emma.onGround) {
+          emma.y = groundYAt(emma.x);
+        }
+      }
+    }
+
+    window.addEventListener('resize', resizeGameCanvas);
+    setTimeout(resizeGameCanvas, 50);
+
+    function startGame() {
+      resizeGameCanvas();
+      gameRunning = true;
+      gameScore = 0;
+      gameSpeed = 2.9;
+      spawnTimer = 35;
+      gameItems.length = 0;
+      emma.vy = 0;
+      emma.onGround = true;
+      emma.y = groundYAt(emma.x);
+      hudScore.textContent = 'Score: 0';
+      gameOverlay.classList.add('is-hidden');
+      easterOutput.textContent = '⛷️ Go Emma! Tap or press Space to jump over suitcases & pines!';
+      playSkiWhoosh();
+      gameStage.focus();
+    }
+
+    function jumpEmma() {
+      if (!gameRunning) {
+        startGame();
+        return;
+      }
+      if (emma.onGround) {
+        emma.vy = -8.6;
+        emma.onGround = false;
+        playSkiWhoosh();
+        for (let i = 0; i < 10; i++) {
+          gameParticles.push({
+            x: emma.x - 6,
+            y: emma.y,
+            vx: -Math.random() * 2 - 0.5,
+            vy: (Math.random() - 0.5) * 2,
+            color: i % 2 === 0 ? '#fde047' : '#ffffff',
+            alpha: 1,
+            size: Math.random() * 3 + 2
+          });
+        }
+      }
+    }
+
+    playGameBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startGame();
+    });
+
+    gameStage.addEventListener('pointerdown', (e) => {
+      if (e.target === playGameBtn) return;
+      jumpEmma();
+    });
+
+    gameStage.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        jumpEmma();
+      }
+    });
+
+    function spawnGameItem() {
+      const roll = Math.random();
+      if (roll < 0.42) {
+        // Obstacle on the snow
+        const kind = Math.random() < 0.5 ? '🧳' : '🌲';
+        gameItems.push({ type: 'obstacle', icon: kind, x: gW + 24, y: groundYAt(gW + 24) - 10, r: 13 });
+      } else {
+        // Collectable (on snow or jump-height)
+        const cRoll = Math.random();
+        const item = cRoll < 0.45
+          ? { icon: '🧀', pts: 10, kind: 'fondue' }
+          : cRoll < 0.78
+            ? { icon: '🌶️', pts: 15, kind: 'nandos' }
+            : { icon: '😇', pts: 25, kind: 'gabriel' };
+        const lift = Math.random() < 0.55 ? 48 : 14;
+        gameItems.push({
+          type: 'collect',
+          ...item,
+          x: gW + 24,
+          y: groundYAt(gW + 24) - lift,
+          r: 14
+        });
+      }
+    }
+
+    function drawChaletBackground() {
+      // Sky
+      const sky = gCtx.createLinearGradient(0, 0, 0, gH);
+      sky.addColorStop(0, '#0b1d3a');
+      sky.addColorStop(0.68, '#254e7a');
+      sky.addColorStop(1, '#dbeafe');
+      gCtx.fillStyle = sky;
+      gCtx.fillRect(0, 0, gW, gH);
+
+      // Mountains
+      gCtx.fillStyle = '#1e3a5f';
+      gCtx.beginPath();
+      gCtx.moveTo(0, gH * 0.72);
+      gCtx.lineTo(gW * 0.18, gH * 0.28);
+      gCtx.lineTo(gW * 0.38, gH * 0.72);
+      gCtx.lineTo(gW * 0.55, gH * 0.22);
+      gCtx.lineTo(gW * 0.76, gH * 0.72);
+      gCtx.lineTo(gW * 0.9, gH * 0.34);
+      gCtx.lineTo(gW, gH * 0.72);
+      gCtx.fill();
+
+      // Cozy Chalet with Halo & Smoke on right background
+      const cx = gW - 92;
+      const cy = gH * 0.72 - 44;
+      // Chimney & smoke
+      gCtx.fillStyle = '#78350f';
+      gCtx.fillRect(cx + 52, cy - 10, 9, 18);
+      smokeOffset = (smokeOffset + 0.35) % 24;
+      gCtx.fillStyle = `rgba(255,255,255,${0.7 - smokeOffset / 35})`;
+      gCtx.beginPath();
+      gCtx.arc(cx + 56 + smokeOffset * 0.3, cy - 14 - smokeOffset, 4 + smokeOffset * 0.15, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Chalet body & roof
+      gCtx.fillStyle = '#92400e';
+      gCtx.fillRect(cx + 8, cy + 16, 64, 38);
+      gCtx.fillStyle = '#fde047';
+      gCtx.fillRect(cx + 16, cy + 25, 16, 15);
+      gCtx.fillStyle = '#451a03';
+      gCtx.beginPath();
+      gCtx.moveTo(cx, cy + 19);
+      gCtx.lineTo(cx + 40, cy - 4);
+      gCtx.lineTo(cx + 80, cy + 19);
+      gCtx.fill();
+      // Halo above chalet
+      gCtx.strokeStyle = '#facc15';
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      gCtx.ellipse(cx + 40, cy - 12, 11, 3.5, 0, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      // Snow Slope (Emma skis directly ON this surface!)
+      gCtx.fillStyle = '#ffffff';
+      gCtx.beginPath();
+      gCtx.moveTo(0, groundYAt(0));
+      gCtx.lineTo(gW, groundYAt(gW));
+      gCtx.lineTo(gW, gH);
+      gCtx.lineTo(0, gH);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Moving snow texture lines
+      slopeOffset = (slopeOffset + (gameRunning ? gameSpeed : 0.8)) % 48;
+      gCtx.strokeStyle = '#cbd5e1';
+      gCtx.lineWidth = 1.5;
+      for (let sx = -slopeOffset; sx < gW; sx += 48) {
+        const sy = groundYAt(sx) + 12;
+        gCtx.beginPath();
+        gCtx.moveTo(sx, sy);
+        gCtx.lineTo(sx + 16, sy + 1);
+        gCtx.stroke();
+      }
+    }
+
+    function drawSkier(x, y) {
+      gCtx.save();
+      gCtx.translate(x, y);
+      // Skis planted at (0, 0) on the snow!
+      gCtx.strokeStyle = '#ef4444';
+      gCtx.lineWidth = 3;
+      gCtx.lineCap = 'round';
+      gCtx.beginPath();
+      gCtx.moveTo(-14, 0);
+      gCtx.lineTo(16, 2);
+      gCtx.stroke();
+      // Legs
+      gCtx.strokeStyle = '#1e293b';
+      gCtx.lineWidth = 3;
+      gCtx.beginPath();
+      gCtx.moveTo(-3, -10);
+      gCtx.lineTo(-5, 0);
+      gCtx.moveTo(3, -10);
+      gCtx.lineTo(5, 1);
+      gCtx.stroke();
+      // Pink Jacket
+      gCtx.fillStyle = '#ec4899';
+      gCtx.beginPath();
+      gCtx.roundRect(-6, -24, 13, 15, 4);
+      gCtx.fill();
+      // Head, Goggles, Bobble Hat
+      gCtx.fillStyle = '#fed7aa';
+      gCtx.beginPath();
+      gCtx.arc(1, -29, 5.5, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.fillStyle = '#38bdf8';
+      gCtx.fillRect(0, -31, 6.5, 3);
+      gCtx.fillStyle = '#f59e0b';
+      gCtx.beginPath();
+      gCtx.arc(1, -33, 5.5, Math.PI, 0);
+      gCtx.fill();
+      gCtx.fillStyle = '#ffffff';
+      gCtx.beginPath();
+      gCtx.arc(1, -39, 2.2, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.restore();
+    }
+
+    function loopGame() {
+      if (card.classList.contains('is-open')) {
+        if (gameCanvas.width === 0 || Math.abs(gW - gameStage.clientWidth) > 4) {
+          resizeGameCanvas();
+        }
+        drawChaletBackground();
+
+        const floorY = groundYAt(emma.x);
+        if (gameRunning) {
+          if (!emma.onGround) {
+            emma.vy += 0.42;
+            emma.y += emma.vy;
+            if (emma.y >= floorY) {
+              emma.y = floorY;
+              emma.vy = 0;
+              emma.onGround = true;
+            }
+          } else {
+            emma.y = floorY;
+          }
+
+          spawnTimer--;
+          if (spawnTimer <= 0) {
+            spawnGameItem();
+            spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
+          }
+
+          gameSpeed = Math.min(5.2, 2.9 + gameScore * 0.008);
+
+          for (let i = gameItems.length - 1; i >= 0; i--) {
+            const it = gameItems[i];
+            it.x -= gameSpeed;
+            it.y = it.type === 'obstacle'
+              ? groundYAt(it.x) - 10
+              : it.y + (groundYAt(it.x) - groundYAt(it.x + gameSpeed));
+
+            gCtx.font = '22px sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.textBaseline = 'middle';
+            gCtx.fillText(it.icon, it.x, it.y);
+
+            const dist = Math.hypot(it.x - emma.x, it.y - (emma.y - 16));
+            if (dist < 22) {
+              if (it.type === 'collect') {
+                gameScore += it.pts;
+                hudScore.textContent = `Score: ${gameScore}`;
+                if (gameScore > gameBest) {
+                  gameBest = gameScore;
+                  hudBest.textContent = `Best: ${gameBest}`;
+                }
+                if (it.kind === 'gabriel') {
+                  playMagicChord([659.25, 783.99, 987.77, 1318.51], 0.045);
+                  easterOutput.textContent = gabrielLines[gLine++ % gabrielLines.length];
+                } else if (it.kind === 'nandos') {
+                  playMagicChord([440, 554.37, 659.25], 0.045);
+                  easterOutput.textContent = nandosLines[gLine++ % nandosLines.length];
+                } else {
+                  playBubblePop();
+                  easterOutput.textContent = fondueLines[gLine++ % fondueLines.length];
+                }
+                for (let p = 0; p < 12; p++) {
+                  gameParticles.push({
+                    x: it.x,
+                    y: it.y,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    color: '#fde047',
+                    alpha: 1,
+                    size: 3
+                  });
+                }
+                gameItems.splice(i, 1);
+                continue;
+              } else {
+                // Crashed into suitcase or pine!
+                gameRunning = false;
+                playMagicChord([330, 293.66, 246.94], 0.08);
+                overlayTitle.textContent = gameScore >= 100 ? '🏆 Chalet Legend!' : '💥 Wipeout on the Piste!';
+                overlayDesc.textContent = gameScore >= 100
+                  ? `Score: ${gameScore}! Dad says congrats — and Gabriel is doing ALL the washing up!`
+                  : `Score: ${gameScore}! Watch out for those overpacked easyJet suitcases!`;
+                playGameBtn.textContent = '🔄 Ski Again';
+                gameOverlay.classList.remove('is-hidden');
+              }
+            }
+
+            if (it.x < -30) {
+              gameItems.splice(i, 1);
+            }
+          }
+        } else {
+          // Idle: Emma glides smoothly ON the snow!
+          emma.y = floorY;
+        }
+
+        drawSkier(emma.x, emma.y);
+
+        // Mini-game pixie particles
+        for (let i = gameParticles.length - 1; i >= 0; i--) {
+          const gp = gameParticles[i];
+          gCtx.globalAlpha = gp.alpha;
+          gCtx.fillStyle = gp.color;
+          gCtx.fillRect(gp.x, gp.y, gp.size, gp.size);
+          gCtx.globalAlpha = 1;
+          gp.x += gp.vx;
+          gp.y += gp.vy;
+          gp.alpha -= 0.04;
+          if (gp.alpha <= 0) gameParticles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(loopGame);
+    }
+
+    requestAnimationFrame(loopGame);
 
     // Subtle 3D tilt on closed card
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
