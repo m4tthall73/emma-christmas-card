@@ -1227,6 +1227,8 @@
     let spinTimer = 0;
     let gravySlowTimer = 0;
     let invulnTimer = 0;
+    let runElapsedSec = 0;
+    let lastGameFrame = performance.now();
 
     const emma = { x: 64, y: 0, vy: 0, onGround: true };
     const gameItems = [];
@@ -1274,13 +1276,15 @@
       resizeGameCanvas();
       gameRunning = true;
       gameScore = 0;
-      gameSpeed = 2.9;
+      gameSpeed = 2.45;
       spawnTimer = 35;
       cryoTimer = 0;
       carryTimer = 0;
       spinTimer = 0;
       gravySlowTimer = 0;
       invulnTimer = 0;
+      runElapsedSec = 0;
+      lastGameFrame = performance.now();
       gameItems.length = 0;
       emma.vy = 0;
       emma.onGround = true;
@@ -1363,7 +1367,7 @@
       }
     }
 
-    function drawChaletBackground() {
+    function drawChaletBackground(dt = 1) {
       // Sky
       const sky = gCtx.createLinearGradient(0, 0, 0, gH);
       sky.addColorStop(0, '#0b1d3a');
@@ -1425,7 +1429,7 @@
       gCtx.fill();
 
       // Moving snow texture lines
-      slopeOffset = (slopeOffset + (gameRunning ? gameSpeed : 0.8)) % 48;
+      slopeOffset = (slopeOffset + (gameRunning ? gameSpeed * dt : 0.8 * dt)) % 48;
       gCtx.strokeStyle = '#cbd5e1';
       gCtx.lineWidth = 1.5;
       for (let sx = -slopeOffset; sx < gW; sx += 48) {
@@ -1585,29 +1589,32 @@
       gCtx.restore();
     }
 
-    function loopGame() {
+    function loopGame(now = performance.now()) {
+      const dt = Math.min((now - lastGameFrame) / 16.667, 2.5);
+      lastGameFrame = now;
       if (card.classList.contains('is-open')) {
         if (gameCanvas.width === 0 || Math.abs(gW - gameStage.clientWidth) > 4) {
           resizeGameCanvas();
         }
-        drawChaletBackground();
+        drawChaletBackground(dt);
 
         const floorY = groundYAt(emma.x);
         if (gameRunning) {
+          runElapsedSec += dt / 60;
           if (carryTimer > 0) {
             // Carried high in the air by Angel Gabriel, safe above all obstacles!
-            carryTimer--;
+            carryTimer = Math.max(0, carryTimer - dt);
             const p = 1 - carryTimer / 210;
             const targetSkyY = floorY - 76 + Math.sin(p * 12) * 5;
-            emma.y += (targetSkyY - emma.y) * 0.14;
+            emma.y += (targetSkyY - emma.y) * Math.min(1, 0.14 * dt);
             emma.vy = 0;
             emma.onGround = false;
             if (carryTimer === 0) {
               invulnTimer = 45;
             }
           } else if (!emma.onGround) {
-            emma.vy += 0.42;
-            emma.y += emma.vy;
+            emma.vy += 0.42 * dt;
+            emma.y += emma.vy * dt;
             if (emma.y >= floorY) {
               emma.y = floorY;
               emma.vy = 0;
@@ -1617,22 +1624,24 @@
             emma.y = floorY;
           }
 
-          spawnTimer--;
+          spawnTimer -= dt;
           if (spawnTimer <= 0) {
             spawnGameItem();
-            spawnTimer = Math.max(38, 72 - Math.floor(gameScore / 15));
+            spawnTimer = Math.max(32, 72 - runElapsedSec * 0.9 - Math.floor(gameScore / 18));
           }
 
-          const baseSpeed = Math.min(5.2, 2.9 + gameScore * 0.008);
+          // Smooth time-based speedup (consistent across 60Hz mobile & 120Hz+ desktop)
+          const baseSpeed = Math.min(6.4, 2.45 + runElapsedSec * 0.065 + gameScore * 0.004);
           gameSpeed = gravySlowTimer > 0 ? baseSpeed * 0.55 : baseSpeed;
-          if (cryoTimer > 0) cryoTimer--;
-          if (spinTimer > 0) spinTimer--;
-          if (gravySlowTimer > 0) gravySlowTimer--;
-          if (invulnTimer > 0) invulnTimer--;
+          if (cryoTimer > 0) cryoTimer = Math.max(0, cryoTimer - dt);
+          if (spinTimer > 0) spinTimer = Math.max(0, spinTimer - dt);
+          if (gravySlowTimer > 0) gravySlowTimer = Math.max(0, gravySlowTimer - dt);
+          if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
 
           for (let i = gameItems.length - 1; i >= 0; i--) {
             const it = gameItems[i];
-            it.x -= gameSpeed;
+            const stepX = gameSpeed * dt;
+            it.x -= stepX;
 
             if (it.type === 'gravy') {
               it.y = groundYAt(it.x);
@@ -1640,7 +1649,7 @@
             } else {
               it.y = it.type === 'obstacle'
                 ? groundYAt(it.x) - 10
-                : it.y + (groundYAt(it.x) - groundYAt(it.x + gameSpeed));
+                : it.y + (groundYAt(it.x) - groundYAt(it.x + stepX));
 
               if (it.type === 'chem') {
                 gCtx.fillStyle = 'rgba(74, 222, 128, 0.32)';
